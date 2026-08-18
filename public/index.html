@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IT Asset Maintenance Register — TGTRANSCO</title>
+<link rel="icon" type="image/png" href="img/logo.png" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="img/logo.png" alt="TGTRANSCO logo" />
+      <div>
+        <div class="brand-title">IT Asset Maintenance Register</div>
+        <div class="brand-sub">Part Replacement Log &middot; Office IT Desk</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="clock-box">
+        <div class="clock-time" id="clockTime">--:--:-- --</div>
+        <div id="clockDate">-- --- ----</div>
+      </div>
+      <span class="mode-banner" id="modeBanner"><span>&#9679;</span> <span id="modeBannerText">Public View</span></span>
+      <button class="btn btn-ghost" id="exportPdfBtn">Export PDF</button>
+      <button class="btn btn-ghost" id="exportExcelBtn">Export Excel</button>
+      <button class="btn btn-amber" id="signInBtn">Sign In</button>
+      <button class="btn btn-dark hidden" id="signOutBtn">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="nav-item active" data-view="dashboard"><span class="icon">&#9632;</span><span class="nav-label">Dashboard</span></div>
+    <div class="sidebar-section-label">Menu</div>
+    <div class="nav-item" data-view="dashboard"><span class="icon">&#8962;</span><span class="nav-label">Dashboard</span></div>
+    <div class="nav-item" data-view="register"><span class="icon">&#9776;</span><span class="nav-label">View Register</span></div>
+    <div class="nav-item" data-view="reports"><span class="icon">&#128196;</span><span class="nav-label">Reports</span></div>
+
+    <div class="sidebar-footer" id="publicFooter">
+      <h4>&#127760; Public View</h4>
+      <p>You are viewing in public mode. Sign in to access admin features.</p>
+      <button class="btn btn-outline" id="footerSignInBtn" style="color:#fff;border-color:rgba(255,255,255,0.3);">&#128274; Sign In</button>
+    </div>
+    <div class="sidebar-footer hidden" id="adminFooter">
+      <h4>&#128100; <span id="adminUsername">admin</span></h4>
+      <p id="adminRoleLabel">Signed in as administrator.</p>
+      <button class="btn btn-outline" id="changePassBtn" style="color:#fff;border-color:rgba(255,255,255,0.3); margin-bottom:8px;">Change Password</button>
+      <button class="btn btn-dark" id="footerSignOutBtn">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Dashboard view -->
+    <section id="view-dashboard">
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total Entries</div></div>
+        <div class="stat-card"><div class="stat-num" id="statMonth">0</div><div class="stat-label">Logged This Month</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="filter-row">
+          <div class="field"><label>From Date</label><input type="date" id="filterFrom"></div>
+          <div class="field"><label>To Date</label><input type="date" id="filterTo"></div>
+          <div class="field search-field"><label>&nbsp;</label><input type="text" id="filterSearch" placeholder="Search by any field..."></div>
+          <button class="btn btn-dark" id="searchBtn">Search</button>
+          <button class="btn btn-outline" id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="table-toolbar">
+          <button class="btn btn-amber" id="addEntryBtn">+ Add New Entry</button>
+        </div>
+        <div class="table-wrap">
+          <table class="register">
+            <thead>
+              <tr>
+                <th>Sl.No</th><th>Date of Issue</th><th>Functional Head</th><th>Officer Details / Designation</th>
+                <th>Room Number</th><th>Extension</th><th>Material</th><th>Material Type / Specification</th>
+                <th>Available Qty</th><th>Issued</th><th>Balance</th><th>Remarks</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="registerBody"></tbody>
+          </table>
+          <div class="empty-state hidden" id="emptyState">
+            <div class="icon-circle">&#128194;</div>
+            <h3>No entries found.</h3>
+            <p>Add a new entry to get started.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Register view (full width, same data) -->
+    <section id="view-register" class="hidden">
+      <div class="panel">
+        <div class="filter-row">
+          <div class="field"><label>From Date</label><input type="date" id="filterFrom2"></div>
+          <div class="field"><label>To Date</label><input type="date" id="filterTo2"></div>
+          <div class="field search-field"><label>&nbsp;</label><input type="text" id="filterSearch2" placeholder="Search by any field..."></div>
+          <button class="btn btn-dark" id="searchBtn2">Search</button>
+          <button class="btn btn-outline" id="resetBtn2">Reset</button>
+        </div>
+      </div>
+      <div class="panel table-panel">
+        <div class="table-toolbar">
+          <button class="btn btn-amber" id="addEntryBtn2">+ Add New Entry</button>
+        </div>
+        <div class="table-wrap">
+          <table class="register">
+            <thead>
+              <tr>
+                <th>Sl.No</th><th>Date of Issue</th><th>Functional Head</th><th>Officer Details / Designation</th>
+                <th>Room Number</th><th>Extension</th><th>Material</th><th>Material Type / Specification</th>
+                <th>Available Qty</th><th>Issued</th><th>Balance</th><th>Remarks</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="registerBody2"></tbody>
+          </table>
+          <div class="empty-state hidden" id="emptyState2">
+            <div class="icon-circle">&#128194;</div>
+            <h3>No entries found.</h3>
+            <p>Add a new entry to get started.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- Reports view -->
+    <section id="view-reports" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="margin-top:0;color:var(--teal-900);">Current Stock Summary</h3>
+            <p class="form-hint" style="margin:0;">Live available balance for every Material &amp; Specification tracked in the register.</p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-outline hidden" id="stockExportPdfBtn">Export PDF</button>
+            <button class="btn btn-outline hidden" id="stockExportExcelBtn">Export Excel</button>
+          </div>
+        </div>
+        <div id="stockSummaryGrid" class="stats-row" style="grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); margin-top:18px;"></div>
+      </div>
+
+      <div class="panel hidden" id="manageMaterialsPanel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="margin-top:0;color:var(--teal-900);">Manage Materials &amp; Specifications</h3>
+            <p class="form-hint" style="margin:0;">Add new material categories or specification types as your requirements change.</p>
+          </div>
+          <button class="btn btn-amber btn-sm" id="addMaterialBtn">+ Add Material</button>
+        </div>
+        <div id="manageMaterialsList" style="margin-top:16px;display:flex;flex-direction:column;gap:14px;"></div>
+      </div>
+    </section>  
+
+  </main>
+</div>
+
+<!-- Add/Edit Entry Modal -->
+<div class="modal-overlay" id="entryModalOverlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="entryModalTitle">Add New Entry</h3>
+      <button class="modal-close" id="entryModalClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="entryFormAlert"></div>
+      <form id="entryForm">
+        <input type="hidden" id="entryId">
+        <div class="form-grid">
+          <div class="form-group"><label>Date of Issue *</label><input type="date" id="f_date" required></div>
+          <div class="form-group"><label>Functional Head *</label>
+            <select id="f_functional_head" required>
+              <option value="">Select functional head</option>
+              <option value="CMD/TGTRANSCO">CMD/TGTRANSCO</option>
+              <option value="Director/Projects">Director/Projects</option>
+              <option value="Director/Finance, Commercial &amp; HRD">Director/Finance, Commercial &amp; HRD</option>
+              <option value="Director/Grid &amp; Transmission Management">Director/Grid &amp; Transmission Management</option>
+              <option value="ED/Comml/TGPCC">ED/Comml/TGPCC</option>
+              <option value="CE/Civil">CE/Civil</option>
+              <option value="CE/400KV Vidyut Soudha">CE/400KV Vidyut Soudha</option>
+              <option value="CE/PR/LIS/Vidyut Soudha">CE/PR/LIS/Vidyut Soudha</option>
+              <option value="CE/Construction-II">CE/Construction-II</option>
+              <option value="CE/Comml. &amp; RAC">CE/Comml. &amp; RAC</option>
+              <option value="CE/Transmission">CE/Transmission</option>
+              <option value="CE/Training/CTI">CE/Training/CTI</option>
+              <option value="CE/Power Systems">CE/Power Systems</option>
+              <option value="CE/Construction-I">CE/Construction-I</option>
+              <option value="CE/Information Technology">CE/Information Technology</option>
+              <option value="CE/LIS">CE/LIS</option>
+              <option value="CE/Telecom">CE/Telecom</option>
+              <option value="CE/P&amp;MM">CE/P&amp;MM</option>
+              <option value="CGM/HRD">CGM/HRD</option>
+              <option value="FA&amp;CCA/(Resources &amp; Accounts) &amp; CFO">FA&amp;CCA/(Resources &amp; Accounts) &amp; CFO</option>
+              <option value="FA&amp;CCA/TGPCC">FA&amp;CCA/TGPCC</option>
+              <option value="FA&amp;CCA/A &amp; E">FA&amp;CCA/A &amp; E</option>
+              <option value="Joint Secretary/Personnel">Joint Secretary/Personnel</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Officer Details / Designation *</label><input type="text" id="f_officer_details" required placeholder="Name &amp; Designation"></div>
+          <div class="form-group"><label>Room Number</label><input type="text" id="f_room_number" placeholder="e.g. 214"></div>
+          <div class="form-group"><label>Extension</label><input type="text" id="f_extension" placeholder="e.g. 4521"></div>
+          <div></div>
+          <div class="form-group"><label>Material *</label>
+            <select id="f_material" required><option value="">Select material</option></select>
+          </div>
+          <div class="form-group hidden" id="deviceGroup">
+            <label>Device *</label>
+            <select id="f_device"><option value="">Select device</option><option value="Laptop">Laptop</option><option value="PC">PC</option></select>
+          </div>
+
+          <div class="form-group" id="specificationGroup">
+            <label>Material Type / Specification *</label>
+            <select id="f_specification" required disabled><option value="">Select material first</option></select>
+          </div>
+
+         
+          <div class="form-group hidden" id="storageTypeGroup">
+            <label>Storage Type *</label>
+            <select id="f_storage_type">
+              <option value="">Select storage type</option>
+              <option value="HDD">HDD</option>
+              <option value="SSD">SSD</option>
+            </select>
+          </div>
+          <div class="form-group hidden" id="capacityGroup">
+            <label>Capacity *</label>
+            <select id="f_capacity"><option value="">Select capacity</option></select>
+          </div>
+
+          <div class="stock-info-box hidden" id="openingStockBox">
+            <span>&#9888;&#65039; First entry for this item &mdash; please enter the <b>opening stock</b>.</span>
+          </div>
+          <div class="form-group hidden" id="openingStockGroup">
+            <label>Opening Stock Quantity *</label>
+            <input type="number" id="f_opening_stock" min="0">
+          </div>
+
+          <div class="stock-info-box hidden" id="currentStockBox">
+            Current available stock: <b id="currentStockValue">0</b>
+          </div>
+          <div class="form-group hidden" id="availablePreviewGroup">
+            <label>Available Quantity</label>
+            <input type="text" id="f_available_preview" disabled>
+          </div>
+
+          <div class="form-group"><label>Issued Quantity *</label><input type="number" id="f_issued_qty" min="0" required></div>
+          <div class="form-group"><label>Balance</label><input type="text" id="f_balance_preview" disabled></div>
+
+          <div class="form-group full"><label>Remarks</label><textarea id="f_remarks" placeholder="Optional notes"></textarea></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="entryCancelBtn">Cancel</button>
+      <button class="btn btn-amber" id="entrySaveBtn">Save Entry</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginModalOverlay">
+  <div class="modal-box narrow">
+    <div class="modal-header">
+      <h3>Admin Sign In</h3>
+      <button class="modal-close" id="loginModalClose">&times;</button>
+    </div>
+    <div class="modal-body login-box">
+      <img src="img/logo.png" alt="logo">
+      <div id="loginAlert"></div>
+      <form id="loginForm">
+        <div class="form-group" style="text-align:left;margin-bottom:12px;">
+          <label>Username</label><input type="text" id="l_username" required autocomplete="username" placeholder="Enter Username">
+        </div>
+        <div class="form-group" style="text-align:left;margin-bottom:12px;">
+          <label>Password</label><input type="password" id="l_password" required autocomplete="current-password" placeholder="Enter Password">
+        </div>
+        <div class="form-group" style="text-align:left;">
+          <label>Enter CAPTCHA</label>
+          <div class="captcha-row">
+            <span id="captchaImg"></span>
+            <button type="button" class="captcha-refresh" id="captchaRefresh" title="Refresh">&#8635;</button>
+          </div>
+          <input type="text" id="l_captcha" required style="margin-top:8px;" autocomplete="off" placeholder="Enter The Above Captcha">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="loginCancelBtn">Cancel</button>
+      <button class="btn btn-amber" id="loginSubmitBtn">Sign In</button>
+    </div>
+  </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-overlay" id="pwModalOverlay">
+  <div class="modal-box narrow">
+    <div class="modal-header"><h3>Change Password</h3><button class="modal-close" id="pwModalClose">&times;</button></div>
+    <div class="modal-body">
+      <div id="pwAlert"></div>
+      <form id="pwForm">
+        <div class="form-group" style="margin-bottom:12px;"><label>Current Password</label><input type="password" id="pw_current" required></div>
+        <div class="form-group"><label>New Password (min 6 chars)</label><input type="password" id="pw_new" required></div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="pwCancelBtn">Cancel</button>
+      <button class="btn btn-amber" id="pwSubmitBtn">Update Password</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete confirm modal -->
+<div class="modal-overlay" id="deleteModalOverlay">
+  <div class="modal-box narrow">
+    <div class="modal-header"><h3>Delete Entry</h3><button class="modal-close" id="deleteModalClose">&times;</button></div>
+    <div class="modal-body">
+      <p>Are you sure you want to delete this entry? This will recalculate the stock balance for this item. This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="deleteCancelBtn">Cancel</button>
+      <button class="btn btn-danger-outline" id="deleteConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+<!-- Restock modal (Reports tab — add stock to a Material/Specification) -->
+<div class="modal-overlay" id="restockModalOverlay">
+  <div class="modal-box narrow">
+    <div class="modal-header">
+      <h3 id="restockModalTitle">Add Stock</h3>
+      <button class="modal-close" id="restockModalClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="restockAlert"></div>
+      <p class="form-hint" id="restockCurrentLabel" style="margin-bottom:14px;"></p>
+      <form id="restockForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Quantity to Add *</label>
+          <input type="number" id="restock_quantity" min="1" required>
+        </div>
+        <div class="form-group">
+          <label>Note (optional)</label>
+          <input type="text" id="restock_note" placeholder="e.g. Purchase order #, supplier name">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="restockCancelBtn">Cancel</button>
+      <button class="btn btn-amber" id="restockSubmitBtn">Add Stock</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Material modal -->
+<div class="modal-overlay" id="addMaterialModalOverlay">
+  <div class="modal-box narrow">
+    <div class="modal-header">
+      <h3>Add Material</h3>
+      <button class="modal-close" id="addMaterialModalClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="addMaterialAlert"></div>
+      <form id="addMaterialForm">
+        <div class="form-group">
+          <label>Material Name *</label>
+          <input type="text" id="am_name" required placeholder="e.g. UPS Battery">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="addMaterialCancelBtn">Cancel</button>
+      <button class="btn btn-amber" id="addMaterialSubmitBtn">Add Material</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Specification modal -->
+<div class="modal-overlay" id="addSpecModalOverlay">
+  <div class="modal-box narrow">
+    <div class="modal-header">
+      <h3 id="addSpecModalTitle">Add Specification</h3>
+      <button class="modal-close" id="addSpecModalClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="addSpecAlert"></div>
+      <form id="addSpecForm">
+        <div class="form-group">
+          <label>Specification Name *</label>
+          <input type="text" id="as_name" required placeholder="e.g. 12V 7Ah">
+        </div>
+        <div class="form-group hidden" id="as_deviceGroup">
+          <label>Add For *</label>
+          <div style="display:flex;gap:18px;margin-top:6px;">
+            <label style="display:flex;align-items:center;gap:6px;font-weight:400;">
+              <input type="checkbox" id="as_device_laptop" checked style="width:auto;"> Laptop
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;font-weight:400;">
+              <input type="checkbox" id="as_device_pc" checked style="width:auto;"> PC
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="addSpecCancelBtn">Cancel</button>
+      <button class="btn btn-amber" id="addSpecSubmitBtn">Add Specification</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reduce Stock modal -->
+<div class="modal-overlay" id="reduceStockModalOverlay">
+  <div class="modal-box narrow">
+    <div class="modal-header">
+      <h3 id="reduceStockModalTitle">Reduce Stock</h3>
+      <button class="modal-close" id="reduceStockModalClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="reduceStockAlert"></div>
+      <p class="form-hint" id="reduceStockCurrentLabel" style="margin-bottom:14px;"></p>
+      <form id="reduceStockForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Quantity to Reduce *</label>
+          <input type="number" id="reduce_quantity" min="1" required>
+        </div>
+        <div class="form-group">
+          <label>Reason / Note (optional)</label>
+          <input type="text" id="reduce_note" placeholder="e.g. damaged, written off, correction">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="reduceStockCancelBtn">Cancel</button>
+      <button class="btn btn-danger-outline" id="reduceStockSubmitBtn">Reduce Stock</button>
+    </div>
+  </div>
+</div>
+
+<!-- Generic delete confirm modal (materials / specifications) -->
+<div class="modal-overlay" id="manageDeleteModalOverlay">
+  <div class="modal-box narrow">
+    <div class="modal-header"><h3 id="manageDeleteModalTitle">Delete</h3><button class="modal-close" id="manageDeleteModalClose">&times;</button></div>
+    <div class="modal-body">
+      <p id="manageDeleteModalText">Are you sure? This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="manageDeleteCancelBtn">Cancel</button>
+      <button class="btn btn-danger-outline" id="manageDeleteConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<footer style="text-align:center;padding:16px;color:#8a969a;font-size:12px;">
+  Internal use &middot; IT Asset Maintenance Register
+</footer>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

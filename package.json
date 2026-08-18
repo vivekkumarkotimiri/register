@@ -1,0 +1,25 @@
+{
+  "name": "tgtransco-it-asset-register",
+  "version": "1.0.0",
+  "description": "TGTRANSCO IT Asset Material Issue Register - LAN web application",
+  "main": "server.js",
+  "engines": {
+    "node": ">=24.18.0",
+    "npm": ">=11.16.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node config/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.15.0",
+    "svg-captcha": "^1.4.0"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}
